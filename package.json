@@ -1,0 +1,20 @@
+{
+  "name": "student-market",
+  "version": "1.0.0",
+  "description": "Student marketplace with login, listings, cart, and server-side storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "netlify dev --offline",
+    "dev": "netlify dev --offline",
+    "check": "node --check app.js && node --check netlify/functions/api.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.4",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "netlify-cli": "^26.1.0"
+  }
+}

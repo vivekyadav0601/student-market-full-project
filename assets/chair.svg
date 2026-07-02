@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Chair and table">
+  <rect width="240" height="180" rx="18" fill="#f3f7ee"/>
+  <rect x="44" y="58" width="118" height="18" rx="5" fill="#1f7a4d"/>
+  <path d="M58 76v62M148 76v62" stroke="#17211b" stroke-width="8" stroke-linecap="round"/>
+  <rect x="118" y="92" width="58" height="18" rx="5" fill="#f4c95d"/>
+  <path d="M128 110v34M166 110v34M158 62v30" stroke="#17211b" stroke-width="8" stroke-linecap="round"/>
+</svg>

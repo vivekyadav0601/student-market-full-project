@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.env
+.netlify-dev*.log
+.server*.log
+.gh-login*.log
+npm-debug.log*

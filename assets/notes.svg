@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Notebook notes">
+  <rect width="240" height="180" rx="18" fill="#fff3ee"/>
+  <rect x="62" y="32" width="116" height="124" rx="10" fill="#fff" stroke="#e76f51" stroke-width="6"/>
+  <path d="M88 62h62M88 86h62M88 110h46" stroke="#2364aa" stroke-width="7" stroke-linecap="round"/>
+  <path d="M72 54h-14M72 80h-14M72 106h-14M72 132h-14" stroke="#17211b" stroke-width="6" stroke-linecap="round"/>
+</svg>

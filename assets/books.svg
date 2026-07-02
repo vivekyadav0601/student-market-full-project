@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Stack of books">
+  <rect width="240" height="180" rx="18" fill="#e9f7ef"/>
+  <rect x="46" y="102" width="148" height="28" rx="6" fill="#2364aa"/>
+  <rect x="56" y="74" width="138" height="28" rx="6" fill="#f4c95d"/>
+  <rect x="46" y="46" width="132" height="28" rx="6" fill="#e76f51"/>
+  <path d="M72 54h84M82 82h88M72 110h96" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Market</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Student Market home">
+        <span class="brand-mark"><img src="assets/student-market-icon.png" alt="" /></span>
+        <span>
+          <strong>Student Market</strong>
+          <small>Buy, sell, and rent on campus</small>
+        </span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Main navigation">
+        <button class="ghost-btn" id="browseBtn">Browse</button>
+        <button class="ghost-btn" id="sellBtn">List Product</button>
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          Cart <span id="cartCount">0</span>
+        </button>
+        <button class="account-btn" id="accountBtn" type="button" aria-label="Open account details" hidden>
+          <span id="accountInitials">SM</span>
+        </button>
+        <button class="primary-btn" id="authBtn">Login</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Student marketplace</p>
+          <h1>Buy & Sell Inside Your College</h1>
+          <p>
+            Books, gadgets, hostel items, cycles and more.
+          </p>
+          <div class="hero-stats" aria-label="Marketplace stats">
+            <div><strong>100+</strong><span>Listings</span></div>
+            <div><strong>40+</strong><span>Students Joined</span></div>
+            <div><strong>15+</strong><span>Colleges</span></div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" id="heroBrowseBtn">Shop Listings</button>
+            <button class="secondary-btn" id="heroSellBtn">Start Selling</button>
+          </div>
+        </div>
+        <div class="market-preview" aria-label="Marketplace preview">
+          <div class="preview-card main">
+            <img alt="Laptop listing illustration" src="assets/laptop.svg" />
+            <span>MacBook Air M1</span>
+            <strong>Rent Rs 900/week</strong>
+            <button class="secondary-btn preview-cart-btn" data-preview-cart="laptop-m1-1" type="button">Add to Cart</button>
+          </div>
+          <div class="preview-card">
+            <img alt="Books listing illustration" src="assets/books.svg" />
+            <span>Engineering Books</span>
+            <strong>Buy Rs 1,200</strong>
+            <button class="secondary-btn preview-cart-btn" data-preview-cart="book-maths-1" type="button">Add to Cart</button>
+          </div>
+          <div class="preview-card">
+            <img alt="Bicycle listing illustration" src="assets/bicycle.svg" />
+            <span>Campus Bicycle</span>
+            <strong>Buy Rs 3,500</strong>
+            <button class="secondary-btn preview-cart-btn" data-preview-cart="cycle-campus-1" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-heading" id="listings">
+        <div>
+          <p class="eyebrow">Live listings</p>
+          <h2>Browse student deals</h2>
+        </div>
+        <p id="resultCount"></p>
+      </section>
+
+      <section class="listing-toolbar" aria-label="Marketplace filters">
+        <label class="search-field search-field-wide">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search books, laptops, cycles..." />
+        </label>
+
+        <div class="listing-toolbar-actions">
+          <button class="primary-btn" id="listingAddBtn" type="button">Add Product</button>
+          <label>
+            <span>Category</span>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+              <option value="Books">Books</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Transport">Transport</option>
+              <option value="Notes">Notes</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            <span>Type</span>
+            <select id="typeFilter">
+              <option value="all">Buy or rent</option>
+              <option value="Sell">For sale</option>
+              <option value="Rent">For rent</option>
+            </select>
+          </label>
+          <label>
+            <span>City</span>
+            <input id="cityFilter" type="search" placeholder="Lucknow, Delhi..." />
+          </label>
+          <label>
+            <span>Min price</span>
+            <input id="minPriceFilter" type="number" min="0" placeholder="0" />
+          </label>
+          <label>
+            <span>Max price</span>
+            <input id="maxPriceFilter" type="number" min="0" placeholder="5000" />
+          </label>
+          <label>
+            <span>Sort</span>
+            <select id="sortFilter">
+              <option value="newest">Newest</option>
+              <option value="price-low">Price low to high</option>
+              <option value="price-high">Price high to low</option>
+              <option value="rating">Best seller rating</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section class="footer-brand">
+          <a class="brand footer-brand-link" href="#" aria-label="Student Market home">
+            <span class="brand-mark"><img src="assets/student-market-icon.png" alt="" /></span>
+            <span>
+              <strong>Student Market</strong>
+              <small>Buy, sell, and rent on campus</small>
+            </span>
+          </a>
+          <p>
+            A student-first marketplace for everyday campus needs, from books and notes to bikes, gadgets, and room essentials.
+          </p>
+        </section>
+
+        <section class="footer-column">
+          <h3>Marketplace</h3>
+          <a href="#listings">Browse Listings</a>
+          <button class="footer-link-btn" id="footerSellBtn" type="button">List a Product</button>
+          <button class="footer-link-btn" id="footerCartBtn" type="button">Open Cart</button>
+          <button class="footer-link-btn" id="footerAuthBtn" type="button">Login or Register</button>
+        </section>
+
+        <section class="footer-column">
+          <h3>Popular Categories</h3>
+          <a href="#listings">Books</a>
+          <a href="#listings">Electronics</a>
+          <a href="#listings">Furniture</a>
+          <a href="#listings">Transport</a>
+        </section>
+
+        <section class="footer-column">
+          <h3>Support</h3>
+          <p>Campus pickup preferred</p>
+          <p>Student-to-student deals</p>
+          <p>Email: help@studentmarket.local</p>
+          <p>Hours: 9 AM to 8 PM</p>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Student Market helps students trade smarter within campus communities.</p>
+        <p>&copy; 2026 Student Market</p>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="authModal">
+      <form class="modal-panel" id="authForm">
+        <button class="close-btn" type="button" data-close="authModal" aria-label="Close">x</button>
+        <h2 id="authTitle">Login</h2>
+        <p class="muted">Use any registered account stored on this browser.</p>
+        <label>
+          <span>Name</span>
+          <input id="nameInput" type="text" placeholder="Your name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="emailInput" type="email" placeholder="you@college.edu" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="passwordInput" type="password" placeholder="At least 6 characters" required />
+        </label>
+        <button class="primary-btn full" type="submit" id="authSubmit">Login</button>
+        <div class="auth-divider"><span>or</span></div>
+        <div id="googleSignInButton" class="google-signin"></div>
+        <p class="muted google-note" id="googleUnavailable" hidden>Google sign-in needs a Google Client ID in Netlify settings.</p>
+        <button class="link-btn" type="button" id="authToggle">Create a new account</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="listingModal">
+      <form class="modal-panel" id="listingForm">
+        <button class="close-btn" type="button" data-close="listingModal" aria-label="Close">x</button>
+        <h2>List a Product</h2>
+        <p class="muted">Add something useful for another student to buy or rent.</p>
+        <label>
+          <span>Product name</span>
+          <input id="productName" type="text" placeholder="Scientific calculator" required />
+        </label>
+        <div class="two-columns">
+          <label>
+            <span>Category</span>
+            <select id="productCategory" required>
+              <option>Books</option>
+              <option>Electronics</option>
+              <option>Furniture</option>
+              <option>Transport</option>
+              <option>Notes</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            <span>Listing type</span>
+            <select id="productType" required>
+              <option>Sell</option>
+              <option>Rent</option>
+            </select>
+          </label>
+        </div>
+        <div class="two-columns">
+          <label>
+            <span>Price</span>
+            <input id="productPrice" type="number" min="1" placeholder="500" required />
+          </label>
+          <label>
+            <span>Pickup area</span>
+            <input id="productLocation" type="text" placeholder="Library gate" required />
+          </label>
+        </div>
+        <div class="two-columns">
+          <label>
+            <span>College name</span>
+            <input id="productCollege" type="text" placeholder="SRMU" required />
+          </label>
+          <label>
+            <span>City</span>
+            <input id="productCity" type="text" placeholder="Lucknow" required />
+          </label>
+        </div>
+        <label>
+          <span>Seller contact number</span>
+          <input id="sellerPhone" type="tel" placeholder="Shown to buyer after seller accepts" />
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea id="productDescription" rows="4" placeholder="Condition, pickup timing, rent period..." required></textarea>
+        </label>
+        <label>
+          <span>Product images</span>
+          <input id="productImage" type="file" accept="image/*" multiple />
+        </label>
+        <button class="primary-btn full" type="submit">Publish Listing</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal account-modal" id="accountModal">
+      <section class="modal-panel account-panel">
+        <button class="close-btn" type="button" data-close="accountModal" aria-label="Close">x</button>
+        <div class="account-head">
+          <div class="account-avatar" id="accountAvatar">SM</div>
+          <div>
+            <h2>My Account</h2>
+            <p class="muted" id="accountSummary">Customer details</p>
+          </div>
+        </div>
+        <div class="account-tabs" role="tablist" aria-label="Account sections">
+          <button class="tab-btn active" type="button" data-account-tab="details">Details</button>
+          <button class="tab-btn" type="button" data-account-tab="orders">Orders</button>
+          <button class="tab-btn" type="button" data-account-tab="wishlist">Wishlist</button>
+          <button class="tab-btn" type="button" data-account-tab="chats">Chats</button>
+          <button class="tab-btn" type="button" data-account-tab="listings">Listings</button>
+          <button class="tab-btn" id="adminTab" type="button" data-account-tab="admin" hidden>Admin</button>
+        </div>
+        <div class="account-content" id="accountContent"></div>
+      </section>
+    </dialog>
+
+    <dialog class="modal" id="chatModal">
+      <form class="modal-panel" id="chatForm">
+        <button class="close-btn" type="button" data-close="chatModal" aria-label="Close">x</button>
+        <h2 id="chatTitle">Chat with seller</h2>
+        <p class="muted" id="chatSubtitle">Ask about pickup, price, or availability.</p>
+        <div id="chatMessages" class="chat-messages"></div>
+        <label>
+          <span>Message</span>
+          <textarea id="chatText" rows="3" placeholder="Hi, is this still available?" required></textarea>
+        </label>
+        <button class="primary-btn full" type="submit">Send Message</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="reviewModal">
+      <form class="modal-panel" id="reviewForm">
+        <button class="close-btn" type="button" data-close="reviewModal" aria-label="Close">x</button>
+        <h2 id="reviewTitle">Review Seller</h2>
+        <p class="muted" id="reviewSubtitle">Share your experience with this seller.</p>
+        <label>
+          <span>Rating</span>
+          <select id="reviewRating" required>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Okay</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Bad</option>
+          </select>
+        </label>
+        <label>
+          <span>Review</span>
+          <textarea id="reviewComment" rows="4" placeholder="Was the seller responsive and honest?" required></textarea>
+        </label>
+        <button class="primary-btn full" type="submit">Submit Review</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="reserveModal">
+      <form class="modal-panel" id="reserveForm">
+        <button class="close-btn" type="button" data-close="reserveModal" aria-label="Close">x</button>
+        <h2>Reserve Item</h2>
+        <p class="muted">Your reservation request will be sent to the seller for this product. Once the seller confirms, you will get the pickup address and seller contact details in your order.</p>
+        <button class="primary-btn full" type="submit">Send Reservation Request</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="sellerAcceptModal">
+      <form class="modal-panel" id="sellerAcceptForm">
+        <button class="close-btn" type="button" data-close="sellerAcceptModal" aria-label="Close">x</button>
+        <h2>Accept Request</h2>
+        <p class="muted">Add pickup details for the buyer. These details will appear in their order after you accept.</p>
+        <label>
+          <span>Pickup location</span>
+          <input id="sellerPickupLocation" type="text" placeholder="SRMU Hostel Gate 2" required />
+        </label>
+        <label>
+          <span>Preferred time</span>
+          <input id="sellerPickupTime" type="text" placeholder="5 PM - 7 PM" required />
+        </label>
+        <label>
+          <span>Extra note</span>
+          <textarea id="sellerPickupNote" rows="3" placeholder="Call before arriving"></textarea>
+        </label>
+        <button class="primary-btn full" type="submit">Accept and Share Pickup Details</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="cartModal">
+      <section class="modal-panel cart-panel">
+        <button class="close-btn" type="button" data-close="cartModal" aria-label="Close">x</button>
+        <h2>Your Cart</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">Rs 0</strong>
+        </div>
+        <button class="primary-btn full" id="checkoutBtn">Reserve Item</button>
+      </section>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
